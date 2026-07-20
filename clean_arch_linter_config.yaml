@@ -1,5 +1,5 @@
 # ==========================================
-# Configuration for `clean_arch_lint` plugin
+# Configuration for `clean_arch_linter` plugin
 # ==========================================
 
 # Global Log Configuration: Controls logging for all rules.
@@ -12,8 +12,8 @@ log_config:
   allow_warning: true
   allow_error: true
   # Relative(to project root) path where logs will be saved
-  # (Default: logs/analyzer_plugins/clean_arch_lint)
-  log_dir_relative_path: logs/analyzer_plugins/clean_arch_lint
+  # (Default: logs/analyzer_plugins/clean_arch_linter)
+  log_dir_relative_path: logs/analyzer_plugins/clean_arch_linter
 
 # Global Scan Configuration: Controls which project directories are scanned.
 scan_config:
