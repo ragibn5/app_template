@@ -60,6 +60,7 @@ class StartupErrorPage extends StatelessWidget {
 
               if (onRetry == null) ...[
                 TitledWidget.noSpacing(
+                  titleAlignment: Alignment.bottomCenter,
                   title: const Text('Retry', style: TextStyle(fontSize: 12)),
                   child: IconButton.filled(
                     icon: const Icon(Icons.replay),
