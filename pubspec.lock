@@ -318,12 +318,10 @@ packages:
   dev_tools:
     dependency: "direct dev"
     description:
-      path: dev_tools
-      ref: "189b1eb03080a37beb1806394e60b04133c1c7c9"
-      resolved-ref: "189b1eb03080a37beb1806394e60b04133c1c7c9"
-      url: "https://github.com/ragibn5/dart-flutter-packages.git"
-    source: git
-    version: "1.0.0"
+      path: "packages/dev_tools"
+      relative: true
+    source: path
+    version: "0.0.0"
   diff_match_patch:
     dependency: transitive
     description:
