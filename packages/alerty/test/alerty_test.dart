@@ -1,5 +1,7 @@
 // ignore_for_file: lines_longer_than_80_chars
 
+import 'dart:async';
+
 import 'package:alerty/alerty.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -43,7 +45,11 @@ class _CustomContentAlerty extends _TestAlerty {
 
 class _CustomButtonAlerty extends _TestAlerty {
   @override
-  Widget buildActionButton(String title, void Function() onTap) {
+  Widget buildActionButton(
+    String title,
+    void Function() onTap, {
+    bool isDestructive = false,
+  }) {
     return TextButton(onPressed: onTap, child: const Text('Custom Button'));
   }
 }
@@ -53,7 +59,7 @@ class _FullOverrideAlerty extends _TestAlerty {
   Widget buildAlertDialog(AlertData alertData, List<Widget> actionButtons) {
     return AlertDialog(
       title: const Text('Full Override'),
-      content: Text(alertData.message),
+      content: Text(alertData.message.plainText),
       actions: actionButtons,
     );
   }
@@ -70,7 +76,7 @@ void main() {
 
       expect(
         () => alerty.showTextAlert(
-          AlertData.error(title: 'Title', message: 'Message'),
+          AlertData.error(title: 'Title', message: const .plain('Message')),
           [],
         ),
         throwsA(isA<StateError>()),
@@ -83,7 +89,7 @@ void main() {
       final alerty = _TestAlerty();
       final data = AlertData.error(
         title: 'Test Title',
-        message: 'Test Message',
+        message: const .plain('Test Message'),
       );
       final actions = <AlertAction<Object?>>[
         CloseAction<Object?>(title: 'Close'),
@@ -108,7 +114,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Test Title'), findsOneWidget);
-      expect(find.byIcon(Icons.error), findsOneWidget);
+      expect(find.byIcon(Icons.error_outline), findsOneWidget);
       expect(find.text('Test Message'), findsOneWidget);
       expect(find.text('Close'), findsOneWidget);
       expect(find.text('Continue'), findsOneWidget);
@@ -116,7 +122,10 @@ void main() {
 
     testWidgets('Tapping CloseAction dismisses the dialog', (tester) async {
       final alerty = _TestAlerty();
-      final data = AlertData.error(title: 'Title', message: 'Message');
+      final data = AlertData.error(
+        title: 'Title',
+        message: const .plain('Message'),
+      );
       final actions = [CloseAction<Never>(title: 'Dismiss')];
 
       await tester.pumpWidget(
@@ -142,10 +151,87 @@ void main() {
       expect(find.byType(AlertDialog), findsNothing);
     });
 
+    testWidgets('Completing dismissWhen closes the open dialog with no value', (
+      tester,
+    ) async {
+      final alerty = _TestAlerty();
+      final data = AlertData.info(
+        title: 'Title',
+        message: const .plain('Message'),
+      );
+      final dismiss = Completer<void>();
+      Future<bool?>? result;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              alerty.provideContext(context);
+              return ElevatedButton(
+                onPressed: () => result = alerty.showTextAlert(data, [
+                  CloseAction(title: 'Yes', closingValue: true),
+                ], dismissWhen: dismiss.future),
+                child: const Text('Show'),
+              );
+            },
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Show'));
+      await tester.pumpAndSettle();
+      dismiss.complete();
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(await result, isNull);
+    });
+
+    testWidgets('Completing dismissWhen after an action changes nothing', (
+      tester,
+    ) async {
+      final alerty = _TestAlerty();
+      final data = AlertData.info(
+        title: 'Title',
+        message: const .plain('Message'),
+      );
+      final dismiss = Completer<void>();
+      Future<bool?>? result;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              alerty.provideContext(context);
+              return ElevatedButton(
+                onPressed: () => result = alerty.showTextAlert(data, [
+                  CloseAction(title: 'Yes', closingValue: true),
+                ], dismissWhen: dismiss.future),
+                child: const Text('Show'),
+              );
+            },
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Show'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Yes'));
+      await tester.pumpAndSettle();
+      dismiss.complete();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Show'), findsOneWidget);
+      expect(await result, isTrue);
+    });
+
     testWidgets('PromptAction fires onTap callback', (tester) async {
       final alerty = _TestAlerty();
       var tapped = false;
-      final data = AlertData.prompt(title: 'Prompt', message: 'Continue?');
+      final data = AlertData.prompt(
+        title: 'Prompt',
+        message: const .plain('Continue?'),
+      );
       final actions = [
         PromptAction<Object?>(
           title: 'Yes',
@@ -181,9 +267,12 @@ void main() {
   });
 
   group('Alert type icons', () {
-    testWidgets('INFO shows info icon', (tester) async {
+    testWidgets('INFO shows no icon', (tester) async {
       final alerty = _TestAlerty();
-      final data = AlertData.info(title: 'Info', message: 'Message');
+      final data = AlertData.info(
+        title: 'Info',
+        message: const .plain('Message'),
+      );
 
       await tester.pumpWidget(
         MaterialApp(
@@ -202,12 +291,21 @@ void main() {
       await tester.tap(find.text('Show'));
       await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.info), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(Icon),
+        ),
+        findsNothing,
+      );
     });
 
-    testWidgets('SUCCESS shows check_circle icon', (tester) async {
+    testWidgets('SUCCESS shows no icon', (tester) async {
       final alerty = _TestAlerty();
-      final data = AlertData.success(title: 'Success', message: 'Message');
+      final data = AlertData.success(
+        title: 'Success',
+        message: const .plain('Message'),
+      );
 
       await tester.pumpWidget(
         MaterialApp(
@@ -226,12 +324,21 @@ void main() {
       await tester.tap(find.text('Show'));
       await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.check_circle), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(Icon),
+        ),
+        findsNothing,
+      );
     });
 
     testWidgets('WARNING shows warning icon', (tester) async {
       final alerty = _TestAlerty();
-      final data = AlertData.warning(title: 'Warning', message: 'Message');
+      final data = AlertData.warning(
+        title: 'Warning',
+        message: const .plain('Message'),
+      );
 
       await tester.pumpWidget(
         MaterialApp(
@@ -250,12 +357,15 @@ void main() {
       await tester.tap(find.text('Show'));
       await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.warning), findsOneWidget);
+      expect(find.byIcon(Icons.warning_amber), findsOneWidget);
     });
 
     testWidgets('ERROR shows error icon', (tester) async {
       final alerty = _TestAlerty();
-      final data = AlertData.error(title: 'Error', message: 'Message');
+      final data = AlertData.error(
+        title: 'Error',
+        message: const .plain('Message'),
+      );
 
       await tester.pumpWidget(
         MaterialApp(
@@ -274,12 +384,15 @@ void main() {
       await tester.tap(find.text('Show'));
       await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.error), findsOneWidget);
+      expect(find.byIcon(Icons.error_outline), findsOneWidget);
     });
 
-    testWidgets('PROMPT shows question_mark_rounded icon', (tester) async {
+    testWidgets('PROMPT shows no icon', (tester) async {
       final alerty = _TestAlerty();
-      final data = AlertData.prompt(title: 'Prompt', message: 'Message');
+      final data = AlertData.prompt(
+        title: 'Prompt',
+        message: const .plain('Message'),
+      );
 
       await tester.pumpWidget(
         MaterialApp(
@@ -298,7 +411,13 @@ void main() {
       await tester.tap(find.text('Show'));
       await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.question_mark_rounded), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(Icon),
+        ),
+        findsNothing,
+      );
     });
   });
 
@@ -307,7 +426,10 @@ void main() {
       tester,
     ) async {
       final alerty = _CustomTitleAlerty();
-      final data = AlertData.info(title: 'Original Title', message: 'Message');
+      final data = AlertData.info(
+        title: 'Original Title',
+        message: const .plain('Message'),
+      );
 
       await tester.pumpWidget(
         MaterialApp(
@@ -332,7 +454,10 @@ void main() {
 
     testWidgets('buildAlertIcon override replaces icon widget', (tester) async {
       final alerty = _CustomIconAlerty();
-      final data = AlertData.info(title: 'Title', message: 'Message');
+      final data = AlertData.info(
+        title: 'Title',
+        message: const .plain('Message'),
+      );
 
       await tester.pumpWidget(
         MaterialApp(
@@ -352,14 +477,17 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byIcon(Icons.star), findsOneWidget);
-      expect(find.byIcon(Icons.info), findsNothing);
+      expect(find.byIcon(Icons.info_outline), findsNothing);
     });
 
     testWidgets('buildAlertContent override replaces content widget', (
       tester,
     ) async {
       final alerty = _CustomContentAlerty();
-      final data = AlertData.info(title: 'Title', message: 'Original Message');
+      final data = AlertData.info(
+        title: 'Title',
+        message: const .plain('Original Message'),
+      );
 
       await tester.pumpWidget(
         MaterialApp(
@@ -386,7 +514,10 @@ void main() {
       tester,
     ) async {
       final alerty = _CustomButtonAlerty();
-      final data = AlertData.info(title: 'Title', message: 'Message');
+      final data = AlertData.info(
+        title: 'Title',
+        message: const .plain('Message'),
+      );
       final actions = [CloseAction<Never>(title: 'Close')];
 
       await tester.pumpWidget(
@@ -418,7 +549,7 @@ void main() {
       final alerty = _FullOverrideAlerty();
       final data = AlertData.error(
         title: 'Original Title',
-        message: 'Original Message',
+        message: const .plain('Original Message'),
       );
       final actions = [CloseAction<Never>(title: 'Close')];
 
@@ -449,7 +580,10 @@ void main() {
     tester,
   ) async {
     final alerty = _TestAlerty();
-    final data = AlertData.error(title: 'Title', message: 'Message');
+    final data = AlertData.error(
+      title: 'Title',
+      message: const .plain('Message'),
+    );
 
     await tester.pumpWidget(
       MaterialApp(
@@ -478,6 +612,5 @@ void main() {
     await tester.pump();
 
     expect(dismiss, throwsA(isA<StateError>()));
-    await tester.pumpAndSettle();
   });
 }

@@ -20,7 +20,7 @@ void main() {
 
       expect(
         () => sut.showTextAlert(
-          AlertData.error(title: 'Title', message: 'Message'),
+          AlertData.error(title: 'Title', message: const .plain('Message')),
           [],
         ),
         throwsA(isA<StateError>()),

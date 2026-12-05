@@ -1,6 +1,7 @@
 import 'package:alerty/src/alerty.dart';
 import 'package:flutter/material.dart';
 
+/// An [Alerty] shown on the navigator behind [_navigatorKey].
 class RouterNavigatorAlerty extends Alerty {
   final GlobalKey<NavigatorState> _navigatorKey;
 

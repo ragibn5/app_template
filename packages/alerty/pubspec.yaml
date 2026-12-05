@@ -12,6 +12,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_widget_from_html_core: ^0.17.4
+  html: ^0.15.7
 
 # Dev dependencies
 # (NOT Bundled in executable artifact - For DEV use only)
