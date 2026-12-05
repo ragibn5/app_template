@@ -17,6 +17,16 @@ COVERAGE_EXCLUSIONS := \
 	lib/features/app/infrastructure/config/**
 
 
+# Checks the line coverage of the app and of each package under packages/:
+# 100% unless a coverage.yaml says otherwise. Needs lcov.
+.PHONY: coverage
+coverage:
+	@$(DART) pub global list | grep -q '^coverage ' || $(DART) pub global activate coverage
+	@for dir in . packages/*; do \
+		echo "== $$dir"; \
+		(cd "$$dir" && $(FLUTTER) pub get >/dev/null && $(DART) run "$(CURDIR)/tool/coverage.dart") || exit 1; \
+	done
+
 .PHONY: test
 test:
 	$(FLUTTER) test --no-test-assets

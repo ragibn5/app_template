@@ -1,4 +1,10 @@
 exclude:
+  # Generated code and models, in every package
+  - '*.g.dart'
+  - '*.freezed.dart'
+  - '*.gen.dart'
+  - '*/models/*'
+
   # DI setup
   - lib/di/config/**
   - lib/di/modules/**
