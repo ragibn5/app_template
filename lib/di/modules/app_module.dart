@@ -159,11 +159,6 @@ abstract class AppModule {
   }
 
   @singleton
-  GlobalKey<ScaffoldMessengerState> getGlobalScaffoldMessengerState() {
-    return GlobalKey<ScaffoldMessengerState>();
-  }
-
-  @singleton
   LogPolicyController getLogPolicyController() {
     return DefaultLogPolicyController();
   }
@@ -413,8 +408,8 @@ abstract class AppModule {
     return FirebaseCrashlyticsService(FirebaseCrashlytics.instance);
   }
 
-  Snacker getSnacker(GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey) {
-    return ScaffoldMessengerSnacker(scaffoldMessengerKey);
+  Snacker getSnacker(GlobalKey<NavigatorState> navigatorKey) {
+    return RouterNavigatorSnacker(navigatorKey);
   }
 
   AppConfigFactory getAppConfigFactory(

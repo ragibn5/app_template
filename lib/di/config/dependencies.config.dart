@@ -163,9 +163,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i409.GlobalKey<_i409.NavigatorState>>(
       () => appModule.getGlobalNavigatorState(),
     );
-    gh.singleton<_i409.GlobalKey<_i409.ScaffoldMessengerState>>(
-      () => appModule.getGlobalScaffoldMessengerState(),
-    );
     gh.singleton<_i642.LogPolicyController>(
       () => appModule.getLogPolicyController(),
     );
@@ -199,6 +196,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i69.Alerty>(
       () => appModule.getAlerty(gh<_i409.GlobalKey<_i409.NavigatorState>>()),
     );
+    gh.factory<_i1020.Snacker>(
+      () => appModule.getSnacker(gh<_i409.GlobalKey<_i409.NavigatorState>>()),
+    );
     gh.singleton<_i821.FlavorConfig>(
       () => appModule.getProdFlavorConfig(),
       registerFor: {_prod},
@@ -212,11 +212,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i860.SQLiteDb>(
       () => appModule.getAppDatabase(gh<_i527.AppDirectories>()),
       dispose: _i384.disposeAppDatabase,
-    );
-    gh.factory<_i1020.Snacker>(
-      () => appModule.getSnacker(
-        gh<_i409.GlobalKey<_i409.ScaffoldMessengerState>>(),
-      ),
     );
     gh.factory<_i656.InitializeAppUseCase>(
       () => appModule.getAppInitializerUseCase(
