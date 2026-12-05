@@ -12,6 +12,7 @@
 
 import 'package:alerty/alerty.dart' as _i69;
 import 'package:analykit/analykit.dart' as _i852;
+import 'package:app_database/app_database.dart' as _i524;
 import 'package:app_logger/app_logger.dart' as _i519;
 import 'package:app_template/di/modules/app_module.dart' as _i384;
 import 'package:app_template/di/modules/auth_module.dart' as _i228;
@@ -111,7 +112,6 @@ import 'package:loghub/loghub.dart' as _i642;
 import 'package:package_info_plus/package_info_plus.dart' as _i655;
 import 'package:preference_store/preference_store.dart' as _i300;
 import 'package:snacker/snacker.dart' as _i1020;
-import 'package:sqlite_db/sqlite_db.dart' as _i860;
 
 const String _stage = 'stage';
 const String _dev = 'dev';
@@ -209,16 +209,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i30.LocalAuthDataSource>(
       () => authModule.getLocalAuthDataSource(gh<_i300.PreferenceStore>()),
     );
-    gh.singleton<_i860.SQLiteDb>(
+    gh.singleton<_i524.AppDatabase>(
       () => appModule.getAppDatabase(gh<_i527.AppDirectories>()),
       dispose: _i384.disposeAppDatabase,
-    );
-    gh.factory<_i656.InitializeAppUseCase>(
-      () => appModule.getAppInitializerUseCase(
-        gh<_i852.AnalyticsService>(),
-        gh<_i1051.CrashlyticsService>(),
-        gh<_i860.SQLiteDb>(),
-      ),
     );
     gh.factory<_i143.BuildMetadata>(
       () => appModule.getBuildMetadata(
@@ -227,7 +220,14 @@ extension GetItInjectableX on _i174.GetIt {
       ),
     );
     gh.factory<_i257.UserDataDataSource>(
-      () => userDataModule.getUserDataDataSource(gh<_i860.SQLiteDb>()),
+      () => userDataModule.getUserDataDataSource(gh<_i524.AppDatabase>()),
+    );
+    gh.factory<_i656.InitializeAppUseCase>(
+      () => appModule.getAppInitializerUseCase(
+        gh<_i852.AnalyticsService>(),
+        gh<_i1051.CrashlyticsService>(),
+        gh<_i524.AppDatabase>(),
+      ),
     );
     gh.singleton<_i1030.SettingsRepository>(
       () => appModule.getSettingsRepository(
