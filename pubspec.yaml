@@ -1,9 +1,9 @@
 name: app_template
 description: "A template to start new applications from."
 
-repository: https://github.com/Ragibn5/dart-flutter-packages
-issue_tracker: https://github.com/Ragibn5/dart-flutter-packages/issues
-homepage: https://github.com/Ragibn5/dart-flutter-packages/tree/main/app_template
+repository: https://github.com/ragibn5/dart-flutter-packages
+issue_tracker: https://github.com/ragibn5/dart-flutter-packages/issues
+homepage: https://github.com/ragibn5/dart-flutter-packages/tree/main/app_template
 
 # This prevents you from accidentally publish to pub.dev
 publish_to: 'none'
@@ -56,10 +56,8 @@ dependencies:
   net_models: ^1.0.0
   preference_store: ^1.0.0
   sqlite_db: ^1.0.0
-  base_auth_interceptor:
-    path: ../base_auth_interceptor
-  feature_api_client:
-    path: ../feature_api_client
+  base_auth_interceptor: ^2.0.0
+  feature_api_client: ^2.0.0
   dio: ^5.8.0+1
   go_router: ^17.3.0
 
@@ -104,8 +102,12 @@ dev_dependencies:
   bloc_lint: ^0.3.7
 
   # Dev tooling
+  yaml: ^3.1.2
   dev_tools:
-    path: ../dev_tools
+    git:
+      url: https://github.com/ragibn5/dart-flutter-packages.git
+      path: dev_tools
+      ref: 189b1eb03080a37beb1806394e60b04133c1c7c9
 
   # Generators
   build_runner: ^2.4.15
