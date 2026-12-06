@@ -109,10 +109,7 @@ dev_dependencies:
   # Dev tooling
   yaml: ^3.1.2
   dev_tools:
-    git:
-      url: https://github.com/ragibn5/dart-flutter-packages.git
-      path: dev_tools
-      ref: 189b1eb03080a37beb1806394e60b04133c1c7c9
+    path: packages/dev_tools
 
   # Generators
   build_runner: ^2.4.15

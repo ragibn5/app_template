@@ -1,3 +1,4 @@
+// Test names read best kept whole on one line.
 // ignore_for_file: lines_longer_than_80_chars
 
 import 'package:flutter/material.dart';
@@ -12,6 +13,7 @@ class _TestSnacker extends Snacker {
   _TestSnacker([SnackBarBuilder? snackBarBuilder])
     : super(snackBarBuilder: snackBarBuilder ?? const DefaultSnackBarBuilder());
 
+  // A test-only hook, clearer as a method than as a setter.
   // ignore: use_setters_to_change_properties
   void provideContext(BuildContext context) => _context = context;
 

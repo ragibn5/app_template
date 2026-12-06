@@ -5,9 +5,10 @@ publish_to: none
 
 # Range of compatible SDK versions
 environment:
-  sdk: ^3.0.6
+  sdk: ^3.11.0
 
 # Regular dependencies
+# (Bundled in executable artifact)
 dependencies:
   extended_datetime: ^1.0.0
   json_annotation: ^4.9.0
@@ -15,8 +16,5 @@ dependencies:
 # Dev dependencies
 # (NOT Bundled in executable artifact - For DEV use only)
 dev_dependencies:
-  build_runner: ^2.4.0
-  json_serializable: ^6.7.0
-  lints: ^3.0.0
   test: ^1.25.5
-  very_good_analysis: ^5.1.0
+  very_good_analysis: ^7.0.0

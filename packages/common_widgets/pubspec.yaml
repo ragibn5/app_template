@@ -3,13 +3,19 @@ description: A collection of reusable Flutter widgets for the host app.
 
 publish_to: none
 
+# Range of compatible SDK versions
 environment:
   sdk: ^3.11.0
 
+# Regular dependencies
+# (Bundled in executable artifact)
 dependencies:
   flutter:
     sdk: flutter
 
+# Dev dependencies
+# (NOT Bundled in executable artifact - For DEV use only)
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  very_good_analysis: ^7.0.0

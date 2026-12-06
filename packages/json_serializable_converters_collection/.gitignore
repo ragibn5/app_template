@@ -10,7 +10,7 @@ pubspec.lock
 .fvm/
 
 # Build output
-build/
+/build/
 
 # Coverage output
-coverage/
+/coverage/

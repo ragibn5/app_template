@@ -5,19 +5,20 @@ publish_to: none
 
 # Range of compatible SDK versions
 environment:
-  sdk: ^3.6.0
+  sdk: ^3.11.0
 
 # Regular dependencies
+# (Bundled in executable artifact)
 dependencies:
-  meta: ^1.12.0
   dart_functionals: ^1.0.1
+  dio: ^5.8.0+1
+  meta: ^1.12.0
   net_models:
     path: ../net_models
-  dio: ^5.8.0+1
 
 # Dev dependencies
 # (NOT Bundled in executable artifact - For DEV use only)
 dev_dependencies:
-  test: ^1.25.5
   mocktail: ^1.0.5
+  test: ^1.25.5
   very_good_analysis: ^7.0.0
