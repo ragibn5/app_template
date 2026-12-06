@@ -9,7 +9,7 @@
 
 # Analyzers
 # Uncomment the one to use (and comment the one to disable, only one can be used)
-#include: package:lints/recommended.yaml
+#include: package:flutter_lints/flutter.yaml
 include: package:very_good_analysis/analysis_options.yaml
 
 
@@ -48,7 +48,6 @@ linter:
   # producing the lint.
   rules:
     avoid_print: false
-    document_ignores: false
     unnecessary_breaks: false
     flutter_style_todos: false
     one_member_abstracts: false

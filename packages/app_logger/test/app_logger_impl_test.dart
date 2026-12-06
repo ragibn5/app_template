@@ -1,3 +1,4 @@
+// Test names read best kept whole on one line.
 // ignore_for_file: lines_longer_than_80_chars
 
 import 'package:app_logger/src/app_logger_impl.dart';

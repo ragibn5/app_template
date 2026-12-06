@@ -9,8 +9,8 @@ pubspec.lock
 # FVM Version Cache
 .fvm/
 
-# Coverage output
-coverage/
-
 # Build output
-build/
+/build/
+
+# Coverage output
+/coverage/

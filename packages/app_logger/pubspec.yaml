@@ -3,13 +3,19 @@ description: A reusable logging service for the host app.
 
 publish_to: none
 
+# Range of compatible SDK versions
 environment:
-  sdk: ^3.0.6
+  sdk: ^3.11.0
 
+# Regular dependencies
+# (Bundled in executable artifact)
 dependencies:
-  meta: ^1.12.0
   loghub: ^1.0.1
+  meta: ^1.12.0
 
+# Dev dependencies
+# (NOT Bundled in executable artifact - For DEV use only)
 dev_dependencies:
-  mocktail: ^1.0.4
-  test: ^1.25.0
+  mocktail: ^1.0.5
+  test: ^1.25.5
+  very_good_analysis: ^7.0.0

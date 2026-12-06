@@ -1,3 +1,4 @@
+// Test names read best kept whole on one line.
 // ignore_for_file: lines_longer_than_80_chars
 
 import 'dart:async';
@@ -11,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 class _TestAlerty extends Alerty {
   BuildContext? _context;
 
+  // A test-only hook, clearer as a method than as a setter.
   // ignore: use_setters_to_change_properties
   void provideContext(BuildContext context) => _context = context;
 
