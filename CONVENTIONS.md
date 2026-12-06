@@ -410,19 +410,19 @@ Analyzer configuration is based on `very_good_analysis` and `bloc_lint`. See [`a
 
 <!-- Remote links -->
 
-[net_models]: https://github.com/Ragibn5/dart-flutter-packages/blob/main/net_models/lib/net_models.dart
+[net_models]: packages/net_models/lib/net_models.dart
 
 [dart_functionals]: https://github.com/Ragibn5/dart-flutter-packages/blob/main/dart_functionals/lib/dart_functionals.dart
 
 [data_domain_converters]: packages/data_domain_converters/lib/data_domain_converters.dart
 
-[feature_api_client]: https://github.com/Ragibn5/dart-flutter-packages/blob/main/feature_api_client/lib/feature_api_client.dart
+[feature_api_client]: packages/feature_api_client/lib/feature_api_client.dart
 
 [file_store]: https://github.com/Ragibn5/dart-flutter-packages/tree/main/file_store
 
 [dio]: https://pub.dev/packages/dio
 
-[base_auth_interceptor]: https://github.com/Ragibn5/dart-flutter-packages/blob/main/base_auth_interceptor/lib/base_auth_interceptor.dart
+[base_auth_interceptor]: packages/base_auth_interceptor/lib/base_auth_interceptor.dart
 
 [preference_store]: https://github.com/Ragibn5/dart-flutter-packages/tree/main/preference_store
 
