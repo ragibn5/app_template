@@ -21,11 +21,13 @@ class StartupErrorReporterUi extends StatelessWidget {
       builder: (context, state) {
         return switch (state) {
           StartupErrorReporterStateInitial() => TitledWidget.noSpacing(
+            titleAlignment: Alignment.bottomCenter,
             title: const Text('Send report', style: TextStyle(fontSize: 12)),
             child: _SendButton(onTap: () => _callSendErrorReportEvent(context)),
           ),
 
           StartupErrorReporterStateSending() => TitledWidget.noSpacing(
+            titleAlignment: Alignment.bottomCenter,
             title: const Text(
               'Sending report...',
               style: TextStyle(fontSize: 12),
@@ -39,6 +41,7 @@ class StartupErrorReporterUi extends StatelessWidget {
           ),
 
           StartupErrorReporterStateReported() => const TitledWidget.noSpacing(
+            titleAlignment: Alignment.bottomCenter,
             title: Text('Report sent, thanks!', style: TextStyle(fontSize: 12)),
             child: Padding(
               padding: EdgeInsets.all(12),
@@ -47,6 +50,7 @@ class StartupErrorReporterUi extends StatelessWidget {
           ),
 
           StartupErrorReporterStateError() => TitledWidget.noSpacing(
+            titleAlignment: Alignment.bottomCenter,
             title: Text(
               'Error sending report, please retry.',
               style: TextStyle(

@@ -11,3 +11,6 @@ pubspec.lock
 
 # Coverage reports
 /coverage/
+
+# Build output
+build/

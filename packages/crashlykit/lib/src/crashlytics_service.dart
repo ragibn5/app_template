@@ -32,4 +32,16 @@ abstract class CrashlyticsService {
     bool? printDetails,
     bool fatal = false,
   });
+
+  /// Sends a report of [exception] now, as the user asked for it.
+  ///
+  /// Note:
+  /// - Sent even when collection is off, as the user asked for this one.
+  /// - Reports kept on the device while collection was off are deleted
+  ///   first, so only this one is sent.
+  Future<void> sendReport(
+    dynamic exception,
+    StackTrace? stackTrace, {
+    dynamic reason,
+  });
 }

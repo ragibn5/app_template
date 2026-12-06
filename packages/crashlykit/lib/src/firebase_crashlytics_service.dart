@@ -52,4 +52,20 @@ class FirebaseCrashlyticsService extends CrashlyticsService {
       fatal: fatal,
     );
   }
+
+  @override
+  Future<void> sendReport(
+    dynamic exception,
+    StackTrace? stackTrace, {
+    dynamic reason,
+  }) async {
+    if (_crashlytics.isCrashlyticsCollectionEnabled) {
+      await _crashlytics.recordError(exception, stackTrace, reason: reason);
+      return;
+    }
+
+    await _crashlytics.deleteUnsentReports();
+    await _crashlytics.recordError(exception, stackTrace, reason: reason);
+    await _crashlytics.sendUnsentReports();
+  }
 }

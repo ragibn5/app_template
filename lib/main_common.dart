@@ -61,7 +61,6 @@ Future<void> runFlavoredApp({required AppFlavor flavor}) async {
               di.get<AppRootBloc>()..add(AppInitializationRequested()),
           child: AppRoot(
             routerConfig: di.get<GoRouter>(),
-            scaffoldMessengerKey: di.get<GlobalKey<ScaffoldMessengerState>>(),
             appConfig: di.get<AppConfigFactory>().create(platformDispatcher),
           ),
         ),

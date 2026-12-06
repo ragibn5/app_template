@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:alerty/alerty.dart';
 import 'package:analykit/analykit.dart';
+import 'package:app_database/app_database.dart';
 import 'package:app_logger/app_logger.dart';
 import 'package:app_template/features/app/application/use_cases/get_auth_info_use_case.dart';
 import 'package:app_template/features/app/application/use_cases/get_effective_locale_use_case.dart';
@@ -29,6 +30,7 @@ import 'package:app_template/features/app/domain/repositories/settings_repositor
 import 'package:app_template/features/app/domain/services/app_locale_resolver.dart';
 import 'package:app_template/features/app/domain/services/local_components_mapper.dart';
 import 'package:app_template/features/app/infrastructure/config/router/routes_provider.dart';
+import 'package:app_template/features/app/infrastructure/database/app_database_migrations.dart';
 import 'package:app_template/features/app/infrastructure/enums/app_flavor.dart';
 import 'package:app_template/features/app/infrastructure/enums/app_route.dart';
 import 'package:app_template/features/app/infrastructure/models/app_directories.dart';
@@ -44,6 +46,7 @@ import 'package:app_template/features/app/infrastructure/ports/get_platform_loca
 import 'package:app_template/features/app/infrastructure/ports/get_refreshed_auth_info_use_case_impl.dart';
 import 'package:app_template/features/app/infrastructure/ports/get_user_id_use_case_impl.dart';
 import 'package:app_template/features/app/infrastructure/ports/is_authed_use_case_impl.dart';
+import 'package:app_template/features/app/infrastructure/ports/open_app_database_use_case_impl.dart';
 import 'package:app_template/features/app/infrastructure/ports/set_analytics_session_data_use_case_impl.dart';
 import 'package:app_template/features/app/infrastructure/ports/set_crashlytics_session_data_use_case_impl.dart';
 import 'package:app_template/features/app/infrastructure/ports/watch_auth_state_use_case_impl.dart';
@@ -58,7 +61,6 @@ import 'package:app_template/features/auth/application/use_cases/set_auth_data_u
 import 'package:app_template/features/auth/application/use_cases/watch_auth_data_use_case.dart';
 import 'package:app_template/features/auth/data/clients/app_server_token_refresh_api_client.dart';
 import 'package:app_template/features/auth/infrastructure/network/clients/app_server_token_refresh_api_client_impl.dart';
-import 'package:app_template/features/user_data/infrastructure/database/constants/user_data_table_constants.dart';
 import 'package:base_auth_interceptor/base_auth_interceptor.dart';
 import 'package:crashlykit/crashlykit.dart';
 import 'package:data_domain_converters/data_domain_converters.dart';
@@ -76,7 +78,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:preference_store/preference_store.dart';
 import 'package:snacker/snacker.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:sqlite_db/sqlite_db.dart';
 
 const String APP_SERVER_PUBLIC_API_CLIENT = 'APP_SERVER_PUBLIC_API_CLIENT';
 const String APP_SERVER_PRIVATE_API_CLIENT = 'APP_SERVER_PRIVATE_API_CLIENT';
@@ -159,11 +160,6 @@ abstract class AppModule {
   }
 
   @singleton
-  GlobalKey<ScaffoldMessengerState> getGlobalScaffoldMessengerState() {
-    return GlobalKey<ScaffoldMessengerState>();
-  }
-
-  @singleton
   LogPolicyController getLogPolicyController() {
     return DefaultLogPolicyController();
   }
@@ -192,38 +188,12 @@ abstract class AppModule {
   }
 
   @Singleton(dispose: disposeAppDatabase)
-  SQLiteDb getAppDatabase(AppDirectories appDirectories) {
-    const appDbVersion = 1;
+  AppDatabase getAppDatabase(AppDirectories appDirectories) {
     const appDbName = 'APP_DB';
 
-    String escape(String identifier) {
-      return '"${identifier.replaceAll('"', '""')}"';
-    }
-
-    return const SQLiteDbFactory().create(
-      DbConnectionData(
-        hostDirectoryPath: path.join(
-          appDirectories.databaseDirectory.path,
-          appDbName,
-        ),
-        name: appDbName,
-        version: appDbVersion,
-      ),
-      DbInitializerScripts(
-        creationScripts: [
-          SingleVersionedDbScript(
-            targetVersion: appDbVersion,
-            scriptText:
-                '''
-                CREATE TABLE ${escape(UserDataTableConstants.NAME)} (
-                  ${escape(UserDataTableConstants.COLUMN_ID)} TEXT NOT NULL UNIQUE,
-                  ${escape(UserDataTableConstants.COLUMN_NAME)} TEXT NOT NULL,
-                  PRIMARY KEY(${escape(UserDataTableConstants.COLUMN_ID)})
-                );
-                ''',
-          ),
-        ],
-      ),
+    return AppDatabase(
+      path.join(appDirectories.databaseDirectory.path, appDbName, appDbName),
+      appDatabaseMigrations,
     );
   }
 
@@ -413,8 +383,8 @@ abstract class AppModule {
     return FirebaseCrashlyticsService(FirebaseCrashlytics.instance);
   }
 
-  Snacker getSnacker(GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey) {
-    return ScaffoldMessengerSnacker(scaffoldMessengerKey);
+  Snacker getSnacker(GlobalKey<NavigatorState> navigatorKey) {
+    return RouterNavigatorSnacker(navigatorKey);
   }
 
   AppConfigFactory getAppConfigFactory(
@@ -427,12 +397,12 @@ abstract class AppModule {
   InitializeAppUseCase getAppInitializerUseCase(
     AnalyticsService analyticsService,
     CrashlyticsService crashlyticsService,
-    SQLiteDb appDatabase,
+    AppDatabase appDatabase,
   ) {
     return InitializeAppUseCase(
       crashlyticsService,
       analyticsService,
-      appDatabase,
+      OpenAppDatabaseUseCaseImpl(appDatabase),
     );
   }
 
@@ -504,8 +474,8 @@ FutureOr<dynamic> disposeSettingsRepository(
   await repository.dispose();
 }
 
-FutureOr<dynamic> disposeAppDatabase(SQLiteDb database) async {
-  await database.dispose();
+FutureOr<dynamic> disposeAppDatabase(AppDatabase database) async {
+  await database.close();
 }
 
 FutureOr<dynamic> disposeDio(Dio dio) {

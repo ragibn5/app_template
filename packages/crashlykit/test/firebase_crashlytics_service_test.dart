@@ -53,6 +53,9 @@ void main() {
     ).thenAnswer((_) async {});
     when(() => mockFirebaseCrashlytics.log(any())).thenAnswer((_) async {});
     when(
+      () => mockFirebaseCrashlytics.sendUnsentReports(),
+    ).thenAnswer((_) async {});
+    when(
       () => mockFirebaseCrashlytics.recordError(
         anything,
         any(),
@@ -134,5 +137,33 @@ void main() {
         fatal: fatal,
       ),
     ).called(1);
+  });
+
+  test('sendReportShouldOnlyRecordTheErrorIfCollectionIsOn', () async {
+    when(
+      () => mockFirebaseCrashlytics.isCrashlyticsCollectionEnabled,
+    ).thenReturn(true);
+
+    await sut.sendReport(exp, st, reason: reason);
+
+    verify(
+      () => mockFirebaseCrashlytics.recordError(exp, st, reason: reason),
+    ).called(1);
+    verifyNever(() => mockFirebaseCrashlytics.deleteUnsentReports());
+    verifyNever(() => mockFirebaseCrashlytics.sendUnsentReports());
+  });
+
+  test('sendReportShouldSendOnlyThisReportIfCollectionIsOff', () async {
+    when(
+      () => mockFirebaseCrashlytics.isCrashlyticsCollectionEnabled,
+    ).thenReturn(false);
+
+    await sut.sendReport(exp, st, reason: reason);
+
+    verifyInOrder([
+      () => mockFirebaseCrashlytics.deleteUnsentReports(),
+      () => mockFirebaseCrashlytics.recordError(exp, st, reason: reason),
+      () => mockFirebaseCrashlytics.sendUnsentReports(),
+    ]);
   });
 }

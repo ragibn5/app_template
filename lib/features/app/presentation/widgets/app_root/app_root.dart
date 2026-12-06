@@ -18,14 +18,10 @@ class AppRoot extends StatefulWidget {
   /// The router to use.
   final RouterConfig<Object> routerConfig;
 
-  /// Global scaffold messenger key.
-  final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey;
-
   const AppRoot({
     super.key,
     required this.appConfig,
     required this.routerConfig,
-    required this.scaffoldMessengerKey,
   });
 
   @override
@@ -52,7 +48,6 @@ class _AppRootState extends State<AppRoot> with WidgetsBindingObserver {
         designSize: widget.appConfig.designSize,
         builder: (_, child) => MaterialApp.router(
           restorationScopeId: widget.appConfig.restorationScopeId,
-          scaffoldMessengerKey: widget.scaffoldMessengerKey,
           localizationsDelegates: widget.appConfig.localizationDelegates,
           supportedLocales: widget.appConfig.supportedLocales,
           locale: _extractLocale(state, widget.appConfig),

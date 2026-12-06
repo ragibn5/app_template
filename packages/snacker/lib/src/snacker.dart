@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:snacker/src/models/snack_data.dart';
 import 'package:snacker/src/ui/default_snack_bar_builder.dart';
@@ -12,7 +13,9 @@ abstract class Snacker {
 
   /// Provides the current context.
   ///
-  /// This is used as the context on top of which our snack is shown.
+  /// This is used as the context on top of which our snack is shown: the
+  /// scaffold messenger above it shows the snack.
+  @visibleForOverriding
   BuildContext getCurrentContext();
 
   /// Shows a text snack.

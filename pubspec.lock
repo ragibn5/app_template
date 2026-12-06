@@ -47,6 +47,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.3"
+  app_database:
+    dependency: "direct main"
+    description:
+      path: "packages/app_database"
+      relative: true
+    source: path
+    version: "0.0.0"
   app_logger:
     dependency: "direct main"
     description:
@@ -565,6 +572,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_widget_from_html_core:
+    dependency: transitive
+    description:
+      name: flutter_widget_from_html_core
+      sha256: "530f2e3cc57be1a00f8bfae1b0000064e8a6df0cf1fb4d48a80f85afde9b39b7"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.17.4"
   frontend_server_client:
     dependency: transitive
     description:
@@ -805,7 +820,7 @@ packages:
     source: hosted
     version: "1.3.0"
   loghub:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: loghub
       sha256: db12553f28706770dec2b1241a686c4aeaa6c549bb8eecf59640d91917021baf
@@ -1278,14 +1293,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.5.2"
-  sqlite_db:
-    dependency: "direct main"
-    description:
-      name: sqlite_db
-      sha256: "06c7921dc33e882029ea1f5aaaea3034129f4e911119e238d505ad36d4c1b446"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.0.0"
   stack_trace:
     dependency: transitive
     description:

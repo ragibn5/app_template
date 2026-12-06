@@ -29,7 +29,7 @@ class _CustomContentBuilder extends SnackBarBuilder {
   @override
   Text buildSnackContent(SnackData data) {
     return Text(
-      'CUSTOM: ${data.message}',
+      'CUSTOM: ${data.title}',
       textAlign: data.textAlignment,
       style: const TextStyle(color: Colors.white),
     );
@@ -76,7 +76,7 @@ void main() {
       final snacker = _TestSnacker();
 
       expect(
-        () => snacker.showTextSnack(SnackData.info(message: 'test')),
+        () => snacker.showTextSnack(SnackData.info(title: 'test')),
         throwsA(isA<StateError>()),
       );
     });
@@ -88,7 +88,7 @@ void main() {
         snacker: snacker,
         child: ElevatedButton(
           onPressed: () =>
-              snacker.showTextSnack(SnackData.info(message: 'Hello')),
+              snacker.showTextSnack(SnackData.info(title: 'Hello')),
           child: const Text('Show'),
         ),
       );
@@ -108,8 +108,8 @@ void main() {
           builder: (context) => ElevatedButton(
             onPressed: () {
               snacker
-                ..showTextSnack(SnackData.info(message: 'First'))
-                ..showTextSnack(SnackData.info(message: 'Second'));
+                ..showTextSnack(SnackData.info(title: 'First'))
+                ..showTextSnack(SnackData.info(title: 'Second'));
             },
             child: const Text('Show'),
           ),
@@ -133,9 +133,9 @@ void main() {
           child: ElevatedButton(
             onPressed: () => snacker.showTextSnack(
               SnackData.error(
-                message: 'Something went wrong',
+                title: 'Something went wrong',
                 duration: const Duration(seconds: 5),
-                textAlignment: TextAlign.start,
+                textAlignment: TextAlign.center,
               ),
             ),
             child: const Text('Show'),
@@ -146,7 +146,7 @@ void main() {
         await tester.pump();
 
         final text = tester.widget<Text>(find.text('Something went wrong'));
-        expect(text.textAlign, TextAlign.start);
+        expect(text.textAlign, TextAlign.center);
 
         final snackBar = tester.widget<SnackBar>(find.byType(SnackBar));
         expect(snackBar.duration, const Duration(seconds: 5));
@@ -156,16 +156,16 @@ void main() {
 
   group('SnackData', () {
     test('Each factory sets the correct SnackType', () {
-      expect(SnackData.info(message: '').snackType, SnackType.INFO);
-      expect(SnackData.success(message: '').snackType, SnackType.SUCCESS);
-      expect(SnackData.warning(message: '').snackType, SnackType.WARNING);
-      expect(SnackData.error(message: '').snackType, SnackType.ERROR);
+      expect(SnackData.info(title: '').snackType, SnackType.INFO);
+      expect(SnackData.success(title: '').snackType, SnackType.SUCCESS);
+      expect(SnackData.warning(title: '').snackType, SnackType.WARNING);
+      expect(SnackData.error(title: '').snackType, SnackType.ERROR);
     });
 
-    test('Defaults to 2s duration and center alignment', () {
-      final data = SnackData.info(message: 'test');
-      expect(data.duration, const Duration(seconds: 2));
-      expect(data.textAlignment, TextAlign.center);
+    test('Defaults to 4s duration and start alignment', () {
+      final data = SnackData.info(title: 'test');
+      expect(data.duration, const Duration(seconds: 4));
+      expect(data.textAlignment, TextAlign.start);
     });
   });
 
@@ -179,7 +179,7 @@ void main() {
         snacker: snacker,
         child: ElevatedButton(
           onPressed: () =>
-              snacker.showTextSnack(SnackData.info(message: 'Original')),
+              snacker.showTextSnack(SnackData.info(title: 'Original')),
           child: const Text('Show'),
         ),
       );
@@ -199,8 +199,7 @@ void main() {
       await tester.pumpSnacker(
         snacker: snacker,
         child: ElevatedButton(
-          onPressed: () =>
-              snacker.showTextSnack(SnackData.info(message: 'test')),
+          onPressed: () => snacker.showTextSnack(SnackData.info(title: 'test')),
           child: const Text('Show'),
         ),
       );
@@ -230,7 +229,7 @@ void main() {
       );
 
       expect(
-        () => snacker.showTextSnack(SnackData.info(message: 'Message')),
+        () => snacker.showTextSnack(SnackData.info(title: 'Message')),
         throwsA(isA<StateError>()),
       );
     },
