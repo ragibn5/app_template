@@ -10,18 +10,19 @@ environment:
 executables:
   dev_tools:
 
-# Dependencies
+# Regular dependencies
+# (Bundled in executable artifact)
 dependencies:
-  meta: ^1.16.0
   args: ^2.5.0
   glob: ^2.1.2
+  meta: ^1.16.0
   path: ^1.9.0
-  yaml: ^3.1.2
   pub_semver: ^2.1.4
+  yaml: ^3.1.2
 
 # Dev dependencies
 # (NOT Bundled in executable artifact - For DEV use only)
 dev_dependencies:
+  mocktail: ^1.0.5
   test: ^1.25.5
   very_good_analysis: ^7.0.0
-  mocktail: ^1.0.5
